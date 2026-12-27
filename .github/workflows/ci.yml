@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
+          ruby-version: "4.1"
       - run: bundle install
       - run: bundle exec rubocop
 
@@ -36,10 +36,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        ruby:
+          - "4.0"
+          - "4.1"
         gem:
           - bareruby-machine-raspberry_pi-pico
           - bareruby-binding-raspberry_pi-pico_sdk
-    name: rspec (${{ matrix.gem }})
+    name: rspec (${{ matrix.gem }}, Ruby ${{ matrix.ruby }})
     defaults:
       run:
         working-directory: gems/${{ matrix.gem }}
@@ -47,6 +50,6 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
+          ruby-version: ${{ matrix.ruby }}
       - run: bundle install
       - run: bundle exec rspec
